@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mardi Gras New Orleans · Febrero 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Pantone 17-1818 — Red Violet */
+    --red-violet: #B5324E;
+    --red-violet-light: #C9556A;
+    --red-violet-pale: #F2DDE2;
+    /* Pantone 16-0110 TCX — Aloe Green */
+    --olive: #8B9E6E;
+    --olive-light: #A8BC8A;
+    --olive-pale: #EBF0E4;
+    /* Pantone 11-0601 TCX — Blanc de Blanc */
+    --white: #F5F0E8;
+    --gray-50: #EDE8DF;
+    --gray-100: #E0D9CE;
+    --gray-200: #C8BFB2;
+    --gray-400: #9A9088;
+    --gray-600: #5C544C;
+    --gray-800: #2E2820;
+    --black: #8B9E6E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--gray-800);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────── */
+  .hero {
+    background: var(--black);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 60%, rgba(181,50,78,0.08) 0%, transparent 70%),
+      linear-gradient(175deg, #F5EDE3 0%, #EDE0D0 100%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(181,50,78,0.25);
+    pointer-events: none;
+  }
+  .hero-ornament::after {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(181,50,78,0.15);
+  }
+
+  .hero-tag {
+    position: relative;
+    display: inline-block;
+    background: var(--red-violet);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin: 0 24px 20px;
+    width: fit-content;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--gray-800);
+    line-height: 0.95;
+    padding: 0 24px;
+    letter-spacing: -1px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--red-violet);
+  }
+
+  .hero-dates {
+    position: relative;
+    margin: 20px 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-dates span {
+    font-size: 13px;
+    color: var(--gray-600);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-dates .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--red-violet);
+    flex-shrink: 0;
+  }
+
+  .hero-scroll {
+    position: relative;
+    margin: 32px 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-400);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--red-violet);
+  }
+
+  /* ── NAV ──────────────────────────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .nav-inner {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 16px;
+    gap: 0;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn.active {
+    color: var(--red-violet);
+    border-bottom-color: var(--red-violet);
+  }
+
+  /* ── SECTIONS ─────────────────────────── */
+  .section {
+    display: none;
+    animation: fadeUp 0.35s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION HEADER ───────────────────── */
+  .section-header {
+    padding: 32px 24px 24px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red-violet);
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.1;
+  }
+
+  .section-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+
+  /* ── OVERVIEW CARDS ───────────────────── */
+  .overview-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .overview-cell {
+    padding: 20px 16px;
+    border-right: 1px solid var(--gray-100);
+    text-align: center;
+  }
+
+  .overview-cell:last-child { border-right: none; }
+
+  .overview-cell .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .overview-cell .lbl {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-top: 4px;
+  }
+
+  /* ── TIMELINE ─────────────────────────── */
+  .timeline {
+    padding: 24px 0;
+  }
+
+  .day-card {
+    position: relative;
+    margin: 0 16px 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    transition: box-shadow 0.2s;
+  }
+
+  .day-card:active {
+    box-shadow: 0 4px 20px rgba(181,50,78,0.12);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .day-num {
+    width: 60px;
+    flex-shrink: 0;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+  }
+
+  .day-num .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .day-num .mon {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+
+  .day-info {
+    flex: 1;
+    padding: 14px 16px;
+  }
+
+  .day-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red-violet);
+    margin-bottom: 2px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+  }
+
+  .day-subtitle {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 3px;
+  }
+
+  .day-body {
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .act-list { list-style: none; padding-top: 14px; }
+
+  .act-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-50);
+  }
+
+  .act-item:last-child { border-bottom: none; }
+
+  .act-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--red-violet-pale);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .act-dot svg { width: 11px; height: 11px; }
+
+  .act-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-800);
+    line-height: 1.3;
+  }
+
+  .act-note {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+
+  .act-price {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red-violet);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  /* ── HOTEL CARDS ──────────────────────── */
+  .hotel-grid { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+
+  .hotel-card {
+    border-radius: 12px;
+    border: 1px solid var(--gray-100);
+    overflow: hidden;
+  }
+
+  .hotel-card.recommended {
+    border-color: var(--red-violet);
+    box-shadow: 0 0 0 1px var(--red-violet);
+  }
+
+  .hotel-badge {
+    background: var(--red-violet);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    text-align: center;
+  }
+
+  .hotel-body { padding: 16px; }
+
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .hotel-stars {
+    color: var(--red-violet);
+    font-size: 12px;
+    margin-top: 2px;
+    letter-spacing: 2px;
+  }
+
+  .hotel-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .perk-tag {
+    font-size: 11px;
+    background: var(--gray-50);
+    color: var(--gray-600);
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid var(--gray-100);
+  }
+
+  .hotel-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .price-total {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .price-per {
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  .price-pp {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--red-violet);
+    font-weight: 500;
+  }
+
+  /* ── COSTS TABLE ──────────────────────── */
+  .costs-wrap { padding: 20px 16px; }
+
+  .costs-group {
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-100);
+  }
+
+  .costs-group-title {
+    background: var(--red-violet);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+  }
+
+  .cost-row {
+    display: flex;
+    align-items: center;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--gray-50);
+    gap: 10px;
+  }
+
+  .cost-row:last-child { border-bottom: none; }
+
+  .cost-name {
+    font-size: 13px;
+    color: var(--gray-800);
+    flex: 1;
+  }
+
+  .cost-pp {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-800);
+    text-align: right;
+    min-width: 80px;
+  }
+
+  .cost-note {
+    font-size: 11px;
+    color: var(--gray-400);
+    display: block;
+    margin-top: 1px;
+  }
+
+  .total-bar {
+    background: var(--red-violet);
+    color: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .total-bar .tl { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; opacity: 0.85; }
+  .total-bar .tv { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; }
+  .total-bar .ts { font-size: 11px; opacity: 0.7; text-align: right; }
+
+  /* ── INFO BLOCKS ──────────────────────── */
+  .info-wrap { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+
+  .info-block {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-100);
+  }
+
+  .info-block-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .info-block-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--red-violet-pale);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .info-block-title .icon svg { width: 14px; height: 14px; color: var(--red-violet); }
+
+  .info-block-title span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+  }
+
+  .info-list { list-style: none; }
+
+  .info-list li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--gray-50);
+    font-size: 13px;
+    color: var(--gray-800);
+    line-height: 1.4;
+  }
+
+  .info-list li:last-child { border-bottom: none; }
+
+  .info-list li::before {
+    content: '—';
+    color: var(--red-violet);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ── TYC ──────────────────────────────── */
+  .tyc-wrap { padding: 20px 16px; }
+
+  .tyc-item {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--gray-50);
+    border-left: 3px solid var(--red-violet);
+  }
+
+  .tyc-num {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red-violet);
+    margin-bottom: 4px;
+  }
+
+  .tyc-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .tyc-text {
+    font-size: 12px;
+    color: var(--gray-600);
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER ───────────────────────────── */
+  .footer {
+    padding: 32px 24px;
+    text-align: center;
+    border-top: 1px solid var(--gray-100);
+    background: var(--black);
+    color: var(--gray-400);
+    font-size: 12px;
+  }
+
+  .footer strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .footer-vv {
+    margin-top: 16px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red-violet);
+  }
+
+  /* ── NOTICE BANNER ────────────────────── */
+  .notice {
+    margin: 0 16px 16px;
+    padding: 12px 14px;
+    background: var(--red-violet-pale);
+    border-radius: 10px;
+    border-left: 3px solid var(--red-violet);
+    font-size: 12px;
+    color: var(--gray-800);
+    line-height: 1.5;
+  }
+
+  .notice strong { color: var(--red-violet); }
+
+  /* ── STATUS ──────────────────────────── */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 16px 20px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--red-violet-pale);
+    border: 1px solid rgba(181,50,78,0.2);
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--olive);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .status-text {
+    font-size: 12px;
+    color: var(--olive);
+    font-weight: 500;
+  }
+
+  /* ── LOGO ─────────────────────────────── */
+  .logo-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 20px 24px 4px;
+  }
+  .logo-wrap img {
+    width: 110px;
+    height: auto;
+    opacity: 0.92;
+  }
+  .logo-wrap-bottom {
+    display: flex;
+    justify-content: center;
+    padding: 8px 24px 24px;
+    border-top: 1px solid var(--gray-100);
+    margin-top: 8px;
+  }
+  .logo-wrap-bottom img {
+    width: 90px;
+    height: auto;
+    opacity: 0.75;
+  }
+  .hero-logo {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .hero-logo img {
+    width: 120px;
+    height: auto;
+    opacity: 1;
+  }
+
+  /* ── NAV OPCIONES ─────────────────────── */
+  .nav-options {
+    background: linear-gradient(175deg, #F5EDE3 0%, #EDE0D0 100%);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0;
+  }
+
+  .nav-options-inner {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+    padding: 12px 12px;
+  }
+
+  .nav-options-inner::-webkit-scrollbar { display: none; }
+
+  .nav-opt-btn {
+    flex-shrink: 0;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-right: 8px;
+    min-width: 140px;
+  }
+
+  .nav-opt-btn:hover {
+    box-shadow: 0 2px 8px rgba(181,50,78,0.1);
+  }
+
+  .nav-opt-btn.active {
+    background: var(--red-violet);
+    border-color: var(--red-violet);
+  }
+
+  .nav-opt-btn .opt-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-opt-btn .opt-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .nav-opt-btn:not(.active) .opt-label { color: var(--gray-600); }
+  .nav-opt-btn:not(.active) .opt-price { color: var(--black); }
+
+  .nav-opt-btn.active .opt-label,
+  .nav-opt-btn.active .opt-price { color: #ffffff; }
+
+  /* ── OPTION WRAPPER ───────────────────── */
+  .option-wrapper {
+    display: none;
+  }
+
+  .option-wrapper.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO MARDI GRAS ═════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-tag">Cotización de viaje · Febrero 2027</div>
+  <h1 class="hero-title">Mardi Gras<br><em>2027</em></h1>
+  <div class="hero-scroll">desliza para explorar</div>
+</section>
+
+<!-- ══ NAV MARDI GRAS ══════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('itinerario', this)">Itinerario</button>
+    <button class="nav-btn" onclick="show('hospedaje', this)">Hospedaje</button>
+    <button class="nav-btn" onclick="show('tours', this)">Tours</button>
+    <button class="nav-btn" onclick="show('tips', this)">Tips</button>
+    <button class="nav-btn" onclick="show('tyc', this)">T&C</button>
+    <button class="nav-btn" onclick="show('final', this)">✦ Final</button>
+  </div>
+</nav>
+
+<!-- ══ ITINERARIO MARDI GRAS ═══════════════ -->
+<section id="itinerario" class="section active">
+
+  <div class="section-header">
+    <div class="section-label">Día a día</div>
+    <div class="section-title">Mardi Gras<br>en Nueva Orleans</div>
+    <p class="section-sub">Desfiles, jazz, pantanos y la energía única del Carnaval más famoso de Estados Unidos.</p>
+  </div>
+
+  <div class="overview-strip">
+    <div class="overview-cell">
+      <div class="val">7</div>
+      <div class="lbl">Días</div>
+    </div>
+    <div class="overview-cell">
+      <div class="val">6</div>
+      <div class="lbl">Noches</div>
+    </div>
+    <div class="overview-cell">
+      <div class="val">4</div>
+      <div class="lbl">Desfiles</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>✈️ Vuelo recomendado:</strong> American Airlines · Ciudad de México (MEX) → New Orleans (MSY) · 1 escala (Dallas/Fort Worth o Miami) · Estimado $11,000 MXN por persona, viaje redondo, reservando con anticipación.
+  </div>
+
+  <div class="timeline">
+
+    <!-- DÍA 1 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">5</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 1 — Viernes · Llegada</div>
+          <div class="day-title">Bienvenidos a New Orleans</div>
+          <div class="day-subtitle">French Quarter</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Vuelo Ciudad de México → New Orleans</div>
+              <div class="act-note">Llegada al Aeropuerto Louis Armstrong</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 1 8 8c0 5.4-8 14-8 14S4 15.4 4 10a8 8 0 0 1 8-8z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Traslado al Hyatt Regency</div>
+              <div class="act-note">30-40 minutos desde el aeropuerto</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M12 2a8 8 0 0 1 8 8c0 5.4-8 14-8 14S4 15.4 4 10a8 8 0 0 1 8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Caminata hacia el French Quarter</div>
+              <div class="act-note">Tarde libre para explorar</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DÍA 2 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">6</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 2 — Sábado</div>
+          <div class="day-title">Casco histórico + desfiles</div>
+          <div class="day-subtitle">Jackson Square · St. Charles Avenue</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Desayuno</div>
+              <div class="act-note">8:00 am</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18M3 15h18M15 3v18"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Recorrido a pie · 10:30 am</div>
+              <div class="act-note">Jackson Square, Catedral de St. Louis, French Market, Royal Street</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Desfiles sobre St. Charles Avenue</div>
+              <div class="act-note">Caminata desde el French Quarter</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DÍA 3 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">7</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 3 — Domingo</div>
+          <div class="day-title">Garden District + Bacchus</div>
+          <div class="day-subtitle">Tranvía histórico · Magazine Street</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Desayuno</div>
+              <div class="act-note">9:00 am</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20l1-4M16 20l-1-4M4 10h16"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Histórico tranvía verde</div>
+              <div class="act-note">Garden District y mansiones históricas</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Caminata por Magazine Street</div>
+              <div class="act-note">Tiendas y galerías locales</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">🎭 Desfile de Bacchus · 6:00 pm</div>
+              <div class="act-note">Uno de los más espectaculares de Mardi Gras — buscar lugar con anticipación</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DÍA 4 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">8</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 4 — Lunes</div>
+          <div class="day-title">Pantanos + Frenchmen Street</div>
+          <div class="day-subtitle">Bayous y jazz nocturno</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M12 2L4 12h5v8h6v-8h5z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Tour a los pantanos · 8:00 am</div>
+              <div class="act-note">Duración aprox. 5 horas — caimanes, tortugas, bosques de cipreses, bayous, aves</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Regreso a New Orleans</div>
+              <div class="act-note">2:30 pm · Tiempo para descansar</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Noche en Frenchmen Street</div>
+              <div class="act-note">Bar de jazz en vivo</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DÍA 5 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">9</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 5 — Martes · Fat Tuesday</div>
+          <div class="day-title">¡Mardi Gras!</div>
+          <div class="day-subtitle">Canal Street · El gran día</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Desayuno temprano</div>
+              <div class="act-note">7:00 am</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Canal Street · 8:00 am</div>
+              <div class="act-note">⭐ Zulu Parade · ⭐ Rex Parade · ⭐ Mardi Gras Indians · ⭐ St. Anne Walking Parade</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Todo el día: vivir Mardi Gras</div>
+              <div class="act-note">No olvidar la cámara — es el día más importante del viaje</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DÍA 6 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">10</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 6 — Miércoles</div>
+          <div class="day-title">Río Mississippi + Riverwalk</div>
+          <div class="day-subtitle">Crucero con jazz · Compras</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Mañana libre</div>
+              <div class="act-note">Para dormir un poco más</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M3 12c0-1.657.895-3.107 2.235-3.896M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9m18 0a9 9 0 0 1-17.86 1.993M4 12a8 8 0 0 1 15.96-1.993"/></svg>
+            </div>
+            <div>
+              <div class="act-name">⭐ Crucero por el río Mississippi · 11:00 am</div>
+              <div class="act-note">Con jazz en vivo · Duración 2 horas · Tour obligatorio</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Riverwalk</div>
+              <div class="act-note">Tarde de compras en el outlet</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DÍA 7 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">11</div>
+          <div class="mon">Feb</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Día 7 — Jueves · Regreso</div>
+          <div class="day-title">New Orleans → México</div>
+          <div class="day-subtitle">Fin del viaje</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Traslado al aeropuerto y vuelo de regreso</div>
+              <div class="act-note">Aeropuerto Louis Armstrong (MSY) → Ciudad de México (MEX)</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ══ HOSPEDAJE MARDI GRAS ════════════════ -->
+<section id="hospedaje" class="section">
+  <div class="section-header">
+    <div class="section-label">Dónde dormir</div>
+    <div class="section-title">Tu base<br>para el Carnaval</div>
+    <p class="section-sub">6 noches en el corazón de Mardi Gras, a pasos de las principales rutas de desfile. Dos opciones de hotel a elegir.</p>
+  </div>
+
+  <div class="hotel-grid">
+
+    <div style="padding: 0 0 4px; margin-bottom: -4px;">
+      <div style="font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--olive);padding:0 2px 6px;">📍 New Orleans · Vie 5 — Jue 11 Feb · 6 noches</div>
+    </div>
+
+    <div class="hotel-card recommended">
+      <div class="hotel-badge">✦ Opción 1 — Holiday Inn New Orleans - Downtown Superdome by IHG</div>
+      <div class="hotel-body">
+        <div class="hotel-name">Holiday Inn New Orleans - Downtown Superdome<br>by IHG</div>
+        <div class="hotel-perks">
+          <span class="perk-tag">1 cama king para 2 personas</span>
+          <span class="perk-tag">Desayuno incluido</span>
+          <span class="perk-tag">Depósito para apartar: $6,967 MXN</span>
+          <span class="perk-tag">100% reembolso antes del 6 de enero</span>
+        </div>
+        <div class="hotel-price">
+          <span class="price-total">$37,200 MXN</span>
+          <span class="price-per">costo final · 6 noches, 2 personas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="hotel-badge">✦ Opción 2 — voco St. James Hotel by IHG</div>
+      <div class="hotel-body">
+        <div class="hotel-name">voco St. James Hotel<br>by IHG</div>
+        <div class="hotel-perks">
+          <span class="perk-tag">1 cama king para 2 personas</span>
+          <span class="perk-tag">Desayuno incluido</span>
+          <span class="perk-tag">Sin depósito · pago directo en el hotel al check-in</span>
+          <span class="perk-tag">100% reembolso antes del 6 de enero</span>
+        </div>
+        <div class="hotel-price">
+          <span class="price-total">$44,947 MXN</span>
+          <span class="price-per">costo final · 6 noches, 2 personas</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>Nota:</strong> Ambas opciones ofrecen 100% de reembolso si se cancela antes del 6 de enero. La Opción 1 requiere depósito de $6,967 MXN para apartar la habitación; la Opción 2 no requiere depósito y se paga directamente en el hotel al hacer check-in.
+  </div>
+
+</section>
+
+<!-- ══ TOURS MARDI GRAS ════════════════════ -->
+<section id="tours" class="section">
+  <div class="section-header">
+    <div class="section-label">Tours y actividades</div>
+    <div class="section-title">Experiencias<br>del Carnaval</div>
+    <p class="section-sub">Costos de tours por persona. Traslados aún por confirmar.</p>
+  </div>
+
+  <div class="costs-wrap">
+
+    <div class="status-bar">
+      <div class="status-dot"></div>
+      <div class="status-text">Cotización en desarrollo · Precios en USD por persona</div>
+    </div>
+
+    <div class="costs-group">
+      <div class="costs-group-title">◆ Tours</div>
+      <div class="cost-row">
+        <div class="cost-name">🐊 Swamp Tour (caimanes)</div>
+        <div class="cost-pp">$100 USD</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">🚢 Crucero por el Mississippi</div>
+        <div class="cost-pp">$90 USD</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">Traslados aeropuerto-hotel</div>
+        <div class="cost-pp">Por confirmar</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ TIPS MARDI GRAS ═════════════════════ -->
+<section id="tips" class="section">
+  <div class="section-header">
+    <div class="section-label">Lo que debes saber</div>
+    <div class="section-title">Antes de<br>partir</div>
+    <p class="section-sub">Clima, documentos, dinero y todo lo que necesitas para vivir Mardi Gras sin sorpresas.</p>
+  </div>
+
+  <div class="info-wrap">
+
+    <div class="info-block">
+      <div class="info-block-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+        </div>
+        <span>Documentos y visados</span>
+      </div>
+      <ul class="info-list">
+        <li>Pasaporte vigente (mínimo 6 meses después de regreso)</li>
+        <li>Visa de turista estadounidense vigente o ESTA según aplique</li>
+        <li>Seguro de viaje recomendado (no incluido)</li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <span>Clima en febrero</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>New Orleans:</strong> 10-19°C · Fresco, se recomienda capas</li>
+        <li>Posibilidad de lluvia — llevar impermeable ligero</li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>
+        </div>
+        <span>Dinero y pagos</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>Moneda:</strong> Dólar americano (USD)</li>
+        <li>Tarjetas de crédito ampliamente aceptadas</li>
+        <li>Llevar efectivo para propinas y compras en desfiles</li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9h18V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2zm0 0v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/></svg>
+        </div>
+        <span>Maleta y equipaje</span>
+      </div>
+      <ul class="info-list">
+        <li>Calzado muy cómodo — se camina mucho durante los desfiles</li>
+        <li>Ropa en capas para el clima fresco de febrero</li>
+        <li>Repelente de insectos para el tour a los pantanos</li>
+        <li>Espacio extra en la maleta para "throws" (collares y recuerdos de los desfiles)</li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </div>
+        <span>Información importante</span>
+      </div>
+      <ul class="info-list">
+        <li>Mardi Gras es temporada alta — vuelos y hoteles suben de precio cerca de la fecha</li>
+        <li>Las rutas de desfile pueden cambiar por motivos de seguridad u operativos</li>
+        <li>Llegar con anticipación a los puntos de desfile para asegurar buen lugar</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ TÉRMINOS MARDI GRAS ═════════════════ -->
+<section id="tyc" class="section">
+  <div class="section-header">
+    <div class="section-label">Transparencia</div>
+    <div class="section-title">Términos &<br>Condiciones</div>
+    <p class="section-sub">Información importante sobre la cotización y reserva.</p>
+  </div>
+
+  <div class="tyc-wrap">
+
+    <div class="tyc-item">
+      <div class="tyc-num">01 · Vigencia</div>
+      <div class="tyc-title">Cotización en desarrollo</div>
+      <div class="tyc-text">Esta opción está en proceso de cotización. Precios de hospedaje y tours se confirmarán antes de solicitar depósito.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">02 · Confirmación</div>
+      <div class="tyc-title">Reserva oficial</div>
+      <div class="tyc-text">La reservación se confirma con depósito o pago total una vez cerrada la cotización completa.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">03 · Temporada alta</div>
+      <div class="tyc-title">Precios variables</div>
+      <div class="tyc-text">Mardi Gras es temporada alta en New Orleans — tarifas de vuelo y hotel pueden subir conforme se acerca la fecha.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">04 · Vuelos</div>
+      <div class="tyc-title">No incluye equipaje</div>
+      <div class="tyc-text">Estimado de vuelo no incluye equipaje facturado, el cual debe comprarse directamente con la aerolínea.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">05 · Tours</div>
+      <div class="tyc-title">Sujetos a condiciones</div>
+      <div class="tyc-text">Tour a los pantanos y crucero por el Mississippi sujetos a disponibilidad y condiciones climáticas.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">06 · Documentos</div>
+      <div class="tyc-title">Tu responsabilidad</div>
+      <div class="tyc-text">Pasaporte y visa vigentes son tu responsabilidad. Verifica requisitos de entrada a Estados Unidos antes de viajar.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">07 · Seguro</div>
+      <div class="tyc-title">No incluido</div>
+      <div class="tyc-text">Recomendamos contratar seguro de viaje (cobertura médica, cancelación, equipaje). No incluido en el precio.</div>
+    </div>
+
+    <div class="tyc-item">
+      <div class="tyc-num">08 · Aceptación</div>
+      <div class="tyc-title">Pago = Acuerdo</div>
+      <div class="tyc-text">El pago total implica aceptación de todos estos términos y condiciones.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FINAL MARDI GRAS ════════════════════ -->
+<section id="final" class="section">
+  <div class="section-header">
+    <div class="section-label">Estado actual</div>
+    <div class="section-title">Próximos<br>pasos</div>
+    <p class="section-sub">El itinerario día a día ya está definido. Falta cerrar precios de hospedaje y tours para tener la cotización completa.</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">→</div>
+          <div class="mon">HOY</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Paso 1</div>
+          <div class="day-title">Cerrar cotización</div>
+          <div class="day-subtitle">Hospedaje y tours pendientes</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Confirmar tarifas de Hyatt Regency y tours</div>
+              <div class="act-note">Vuelo ya estimado en $11,000 MXN por persona</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">→</div>
+          <div class="mon">+15D</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Paso 2</div>
+          <div class="day-title">Confirmaciones</div>
+          <div class="day-subtitle">Vuelos, hotel y tours</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Recibirás confirmaciones de vuelos</div>
+              <div class="act-note">Números de vuelo, horarios exactos y códigos de reserva</div>
+            </div>
+          </li>
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Confirmación de hotel y tours</div>
+              <div class="act-note">Vouchers, direcciones, horarios de recogida</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-num">
+          <div class="num">→</div>
+          <div class="mon">FEB</div>
+        </div>
+        <div class="day-info">
+          <div class="day-label">Paso 3</div>
+          <div class="day-title">¡A vivir Mardi Gras!</div>
+          <div class="day-subtitle">5 febrero 2027 · Despega tu aventura</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <ul class="act-list">
+          <li class="act-item">
+            <div class="act-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--red-violet)" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div>
+              <div class="act-name">Presenta documentos en el aeropuerto</div>
+              <div class="act-note">Pasaporte, boletos, confirmaciones de hotel y tours</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>¿Preguntas sobre la cotización?</strong><br>Contáctanos para aclarar dudas o agregar opcionales. Estamos aquí para hacer tu Mardi Gras inolvidable.
+  </div>
+
+</section>
+
+<!-- ══ FOOTER MARDI GRAS ═══════════════════ -->
+<footer class="footer">
+  <strong>Vacaciones Magdalena García · Febrero 5-11, 2027 · Código 202607</strong>
+  <span>Mardi Gras New Orleans · 7 días · Carnaval inolvidable</span>
+  <div class="footer-vv"><em>Venimos a Vivir</em></div>
+</footer>
+
+
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    const section = document.querySelector(`#${id}`);
+    if (section) {
+      section.classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: document.querySelector('.nav').offsetTop, behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>
